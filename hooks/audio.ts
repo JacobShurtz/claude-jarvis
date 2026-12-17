@@ -102,6 +102,6 @@ export function apiError(status: number, body: string): string {
     const msg = typeof d === 'string' ? d : (d?.message ?? d?.status)
     if (msg) return `ElevenLabs ${status}: ${msg}`
   } catch {}
-  if (status === 401) return 'ElevenLabs rejected the API key (401). Check it in /config.'
+  if (status === 401) return 'ElevenLabs rejected the API key (401). Re-enter it: /plugin configure jarvis-voice@claude-jarvis'
   return `ElevenLabs answered ${status}.`
 }
