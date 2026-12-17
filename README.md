@@ -17,8 +17,13 @@ Tool calls and step-by-step narration are never spoken.
    /plugin install jarvis-voice --marketplace JacobShurtz/claude-jarvis
    ```
    Answer `y` to add the marketplace, then pick a scope.
-3. Add your ElevenLabs API key: `/config` → **jarvis-voice** → *ElevenLabs API key*
-   (kept in your keychain, never in settings files).
+3. Add your ElevenLabs API key:
+   ```
+   /plugin configure jarvis-voice@claude-jarvis
+   ```
+   (or `/plugin` → **Installed** → **jarvis-voice** → **Configure**). It's stored in
+   Claude Code's credential store, never in a settings file. Secret settings don't
+   appear in `/config`.
 4. The first time you press Talk, macOS asks to let your terminal (or the Claude
    app) use the microphone. Allow it.
 
@@ -48,7 +53,10 @@ How a voice turn works:
 
 Typed prompts stay silent unless *Speak after typed prompts too* is on.
 
-## Settings (`/config` → jarvis-voice)
+## Settings
+
+Change them with `/plugin configure jarvis-voice@claude-jarvis`. All but the API key
+also appear in `/config`.
 
 | Setting | Default |
 | --- | --- |
@@ -71,7 +79,7 @@ Typed prompts stay silent unless *Speak after typed prompts too* is on.
 - **"Couldn't start sox"**: run `brew install sox`, or set the full path in *sox command*.
 - **"Microphone access was refused"**: System Settings → Privacy & Security → Microphone.
 - **Stops too soon / never stops**: raise or lower *Silence threshold* (`3%`, `5%` in a noisy room), or set auto-stop to 0 and press Stop yourself.
-- **ElevenLabs 401**: check the key in `/config`.
+- **ElevenLabs 401**, or "Add your ElevenLabs API key first" after adding it: re-enter it with `/plugin configure jarvis-voice@claude-jarvis`, then restart Claude Code.
 - **Nothing is heard in a cloud session**: audio plays on the machine running Claude Code; in a cloud session only the Claude app can play it, in short clips.
 
 ## For other mods: `$.jarvis`

@@ -97,7 +97,7 @@ export class Controller {
     const io = this.x
     const s = this.settings
     this.speaker.stop() // barge-in: talking over JARVIS cuts it off
-    if (!s.apiKey) return this.fail('Add your ElevenLabs API key first: /config → jarvis-voice.')
+    if (!s.apiKey) return this.fail('Add your ElevenLabs API key first: /plugin configure jarvis-voice@claude-jarvis')
 
     const mic = startRecording(io, s)
     this.mic = mic
