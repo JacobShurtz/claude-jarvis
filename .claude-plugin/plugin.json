@@ -1,0 +1,114 @@
+{
+  "name": "jarvis-voice",
+  "version": "0.1.0",
+  "description": "JARVIS for Claude Code: push-to-talk in a HUD, short spoken replies in an ElevenLabs voice, and $.jarvis for other mods.",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "elevenlabsApiKey": {
+      "type": "string",
+      "title": "ElevenLabs API key",
+      "description": "Your ElevenLabs API key (xi-api-key), for speech-to-text and the voice.",
+      "sensitive": true,
+      "required": false
+    },
+    "voiceId": {
+      "type": "string",
+      "title": "Voice ID",
+      "description": "ElevenLabs voice. Default: Daniel (British, measured).",
+      "default": "onwK4e9ZLuTAKqWW03F9"
+    },
+    "ttsModel": {
+      "type": "string",
+      "title": "Voice model",
+      "description": "Flash answers fastest.",
+      "default": "eleven_flash_v2_5",
+      "options": [
+        "eleven_flash_v2_5",
+        "eleven_turbo_v2_5",
+        "eleven_multilingual_v2"
+      ]
+    },
+    "honorific": {
+      "type": "string",
+      "title": "How JARVIS addresses you",
+      "description": "sir, ma'am, boss, or your name.",
+      "default": "sir"
+    },
+    "maxSpokenWords": {
+      "type": "number",
+      "title": "Longest spoken reply (words)",
+      "description": "Longer replies are shortened to the gist before speaking.",
+      "default": 50
+    },
+    "speakTypedTurns": {
+      "type": "boolean",
+      "title": "Speak after typed prompts too",
+      "description": "Off: JARVIS only answers aloud when you spoke to it.",
+      "default": false
+    },
+    "sttModel": {
+      "type": "string",
+      "title": "Speech-to-text model",
+      "description": "ElevenLabs Scribe model ID.",
+      "default": "scribe_v1"
+    },
+    "language": {
+      "type": "string",
+      "title": "Language",
+      "description": "ISO language code such as en, or blank to auto-detect.",
+      "default": "en"
+    },
+    "afterTranscribe": {
+      "type": "string",
+      "title": "After transcribing",
+      "description": "send: submit to Claude at once. review: put it in the prompt box to edit first.",
+      "default": "send",
+      "options": [
+        "send",
+        "review"
+      ]
+    },
+    "silenceSeconds": {
+      "type": "number",
+      "title": "Stop after this much silence (seconds)",
+      "description": "0 turns auto-stop off: click Stop when done.",
+      "default": 1.5
+    },
+    "silenceThreshold": {
+      "type": "string",
+      "title": "Silence threshold",
+      "description": "How quiet counts as silence, as sox reads it. Raise it (3%, 5%) in a noisy room.",
+      "default": "2%"
+    },
+    "maxSeconds": {
+      "type": "number",
+      "title": "Longest recording (seconds)",
+      "default": 60,
+      "description": "A recording ends here even if you keep talking."
+    },
+    "soxPath": {
+      "type": "string",
+      "title": "sox command",
+      "description": "The sox executable. Install with: brew install sox",
+      "default": "sox"
+    },
+    "chimes": {
+      "type": "boolean",
+      "title": "Chimes",
+      "description": "Play a chime when listening starts and stops.",
+      "default": true
+    },
+    "openHudOnStart": {
+      "type": "boolean",
+      "title": "Open the HUD when a session starts",
+      "default": true,
+      "description": "Open the JARVIS pane beside the chat at the start of each session."
+    }
+  },
+  "license": "MIT",
+  "network": {
+    "hosts": [
+      "api.elevenlabs.io"
+    ]
+  }
+}
